@@ -1,0 +1,57 @@
+Checkout postcodes,Ödeme adımında posta kodları
+Cleans what customers type,Müşterilerin yazdıklarını temizler
+"Removes symbols such as *, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, on billing and shipping addresses, including the final quote-to-order conversion.","* gibi sembolleri kaldırır, tam genişlikli ve diğer Latin olmayan rakamları 0-9'a dönüştürür ve harfleri büyük harfe çevirir; fatura ve teslimat adreslerinde, quote'un siparişe son dönüşümü dahil."
+Stops gateway refusals early,Ödeme altyapısı retlerini erkenden önler
+"A postcode a payment gateway such as Braintree would refuse is rejected when the address is saved, before the customer confirms the payment with the bank.","Braintree gibi bir ödeme altyapısının reddedeceği bir posta kodu, adres kaydedilirken, müşteri ödemeyi bankada onaylamadan önce reddedilir."
+Worldwide,Dünya çapında
+Uses the postcode formats Magento already knows for each country; countries without a postcode are accepted empty.,Magento'nun her ülke için zaten bildiği posta kodu formatlarını kullanır; posta kodu olmayan ülkelerde boş değer kabul edilir.
+Choose the validation mode,Doğrulama modunu seçin
+"Strict checks the country format too, Standard only the characters and length, Clean only never stops a customer. Override any setting per website or Store View.","Katı ülke formatını da kontrol eder, Standart yalnızca karakterleri ve uzunluğu, Yalnızca temizleme ise müşteriyi asla durdurmaz. Her ayar web sitesi veya Store View bazında geçersiz kılınabilir."
+Open settings,Ayarları aç
+Watch the corrections,Düzeltmeleri izleyin
+Turn on Log corrections for a while to see which postcodes customers type and how they were cleaned.,Müşterilerin hangi posta kodlarını yazdığını ve bunların nasıl temizlendiğini görmek için Düzeltmeleri günlüğe kaydet ayarını bir süreliğine açın.
+Why,Neden
+"Payment gateways accept only Latin letters, digits, spaces and hyphens in a postcode. Braintree refuses anything else with ""Postal code can only contain letters, numbers, spaces, and hyphens"", and it does so after the customer has already confirmed the payment in the bank app, so the customer sees an accepted payment and no order. Magento only warns about a postcode that does not match the country format; it never stops it.","Ödeme altyapıları posta kodunda yalnızca Latin harflerini, rakamları, boşlukları ve kısa çizgileri kabul eder. Braintree diğer her şeyi ""Postal code can only contain letters, numbers, spaces, and hyphens"" mesajıyla reddeder ve bunu müşteri ödemeyi banka uygulamasında zaten onayladıktan sonra yapar; böylece müşteri onaylanmış bir ödeme görür ama sipariş oluşmaz. Magento, ülke formatına uymayan bir posta kodu için yalnızca uyarı verir; onu asla durdurmaz."
+What it cleans,Neler temizlenir
+Typed,Yazılan
+Saved,Kaydedilen
+"Letters outside A-Z, such as a Cyrillic А typed instead of a Latin A, are not removed: dropping them would change the postcode silently. The validation rejects them instead, so the customer corrects them.","A-Z dışındaki harfler, örneğin Latin A yerine yazılmış bir Kiril А (aynı görünür ama farklı bir karakterdir), kaldırılmaz: bunları silmek posta kodunu fark edilmeden değiştirirdi. Bunun yerine doğrulama onları reddeder, böylece müşteri düzeltir."
+Validation modes,Doğrulama modları
+Mode,Mod
+Rejects,Reddedilenler
+Strict,Katı
+"Characters a gateway refuses, a postcode over the maximum length, a format that does not match the country, and an empty postcode where the country requires one.","Ödeme altyapısının reddettiği karakterler, maksimum uzunluğu aşan bir posta kodu, ülkeye uymayan bir format ve ülkenin zorunlu tuttuğu yerde boş bırakılmış posta kodu."
+Standard,Standart
+"The same, except the country format, which stays Magento’s usual warning.","Aynısı, ancak ülke formatı hariç; o Magento'nun olağan uyarısı olarak kalır."
+Clean only,Yalnızca temizleme
+"Nothing: postcodes are cleaned, never refused.","Hiçbir şey: posta kodları temizlenir, asla reddedilmez."
+"The check runs when checkout saves the shipping address, the billing address and the payment information, so the customer sees the message on the address step, before paying. When the quote becomes an order the postcode is only cleaned: a failure there is logged and never stops the order.","Kontrol, ödeme adımı teslimat adresini, fatura adresini ve ödeme bilgilerini kaydettiğinde çalışır; böylece müşteri mesajı ödeme yapmadan önce adres adımında görür. Quote siparişe dönüştüğünde posta kodu yalnızca temizlenir: orada oluşan bir hata günlüğe kaydedilir ve siparişi asla durdurmaz."
+"The country formats are Magento’s own, from Magento_Directory. A country Magento has no format for gets the character and length check only, and the countries in General → Country Options → Zip/Postal Code is Optional for may leave the postcode empty.","Ülke formatları, Magento_Directory'den gelen Magento'nun kendi formatlarıdır. Magento'nun formatını bilmediği bir ülkede yalnızca karakter ve uzunluk kontrolü yapılır; General → Country Options → Zip/Postal Code is Optional for içinde listelenen ülkeler posta kodunu boş bırakabilir."
+Settings,Ayarlar
+Enable postcode normalization: on by default.,Posta kodu normalleştirmeyi etkinleştir: varsayılan olarak açık.
+Validation mode: Strict by default.,Doğrulama modu: varsayılan olarak Katı.
+"Maximum length: 10 characters by default, spaces and hyphens included.",Maksimum uzunluk: varsayılan olarak boşluklar ve kısa çizgiler dahil 10 karakter.
+Log corrections: off by default; writes each changed postcode to var/log/smcstylus_postcodenormalizer.log.,Düzeltmeleri günlüğe kaydet: varsayılan olarak kapalı; değişen her posta kodunu var/log/smcstylus_postcodenormalizer.log dosyasına yazar.
+"Every setting can differ per website or Store View; the store view of the quote decides, including guest REST checkout requests.","Her ayar web sitesi veya Store View bazında farklı olabilir; misafir REST ödeme istekleri dahil, quote'un ait olduğu Store View belirleyicidir."
+SMCstylus Postcode Normalizer - About,SMCstylus Postcode Normalizer - Hakkında
+SMCstylus Postcode Normalizer - Help,SMCstylus Postcode Normalizer - Yardım
+Please enter a postal code.,Lütfen bir posta kodu girin.
+"The postal code ""%1"" can contain only Latin letters, digits, spaces and hyphens, %2 characters at most.","""%1"" posta kodu yalnızca Latin harfleri (A–Z), rakamlar, boşluklar ve kısa çizgiler içerebilir ve en fazla %2 karakter olabilir."
+"The postal code ""%1"" is not valid for the selected country, for example: %2.","""%1"" posta kodu seçilen ülke için geçerli değil, örnek: %2."
+"Strict: characters, length and the country format","Katı: karakterler, uzunluk ve ülke formatı"
+Standard: characters and length; the country format is only a warning,Standart: karakterler ve uzunluk; ülke formatı yalnızca uyarıdır
+Clean only: never reject a postcode,Yalnızca temizleme: posta kodunu asla reddetme
+SMCstylus Postcode Normalizer,SMCstylus Postcode Normalizer
+Enable postcode normalization,Posta kodu normalleştirmeyi etkinleştir
+"Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.","Ödeme adımında fatura ve teslimat posta kodunu temizler: <code>*</code> gibi sembolleri kaldırır, tam genişlikli ve diğer Latin olmayan rakamları 0-9'a dönüştürür ve harfleri büyük harfe çevirir; böylece Braintree gibi bir ödeme altyapısı ödemeyi reddetmez."
+Validation mode,Doğrulama modu
+"Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.","Müşteri adresi kaydettiğinde, ödeme adımından önce kontrol edilir. Katı ayrıca Magento'nun ülke için bildiği formatı da zorunlu kılar (RO: 6 rakam, DE: 5 rakam); bilinen bir formatı olmayan ülkelerde yalnızca karakter ve uzunluk kontrolü yapılır. Yalnızca temizleme müşteriyi asla durdurmaz."
+Maximum length,Maksimum uzunluk
+"Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.","Temizlemeden sonra izin verilen karakter sayısı, boşluklar ve kısa çizgiler dahil. Varsayılan 10'dur; bu, her ulusal posta kodu formatına, örneğin 12345-6789 gibi bir ABD ZIP+4 koduna yeterlidir."
+Log corrections,Düzeltmeleri günlüğe kaydet
+"Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.","Değişen her posta kodunu, önceki ve sonraki hâliyle <code>var/log/smcstylus_postcodenormalizer.log</code> dosyasına yazar."
+Postcode Normalizer,Postcode Normalizer
+Help,Yardım
+About,Hakkında
+Configuration,Yapılandırma
+"Postcode Normalizer","Postcode Normalizer"

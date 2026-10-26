@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_PostcodeNormalizer
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-postcode-normalizer
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_postcode_normalizer" translate="label" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Postcode Normalizer</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_PostcodeNormalizer::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Checkout postcodes</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable postcode normalization</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.]]></comment>
+                </field>
+                <field id="mode" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Validation mode</label>
+                    <source_model>SMCstylus\PostcodeNormalizer\Model\Config\Source\Mode</source_model>
+                    <comment>Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="max_length" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Maximum length</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="log" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Log corrections</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,57 @@
+Checkout postcodes,Postnummer i kassan
+Cleans what customers type,Rensar det kunderna skriver
+"Removes symbols such as *, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, on billing and shipping addresses, including the final quote-to-order conversion.","Tar bort symboler som *, omvandlar siffror med full bredd och andra icke-latinska siffror till 0-9 och gör bokstäver versala i fakturerings- och leveransadresser, även vid den slutliga omvandlingen från kundvagn till order."
+Stops gateway refusals early,Förhindrar avvisningar från betalningsgatewayen
+"A postcode a payment gateway such as Braintree would refuse is rejected when the address is saved, before the customer confirms the payment with the bank.","Ett postnummer som en betalningsgateway som Braintree skulle avvisa underkänns redan när adressen sparas, innan kunden bekräftar betalningen hos banken."
+Worldwide,Hela världen
+Uses the postcode formats Magento already knows for each country; countries without a postcode are accepted empty.,Använder de postnummerformat som Magento redan känner till för varje land; länder utan postnummer godtas med tomt fält.
+Choose the validation mode,Välj valideringsläge
+"Strict checks the country format too, Standard only the characters and length, Clean only never stops a customer. Override any setting per website or Store View.","Strikt kontrollerar även landets format, Standard bara tecken och längd, Endast rensning stoppar aldrig kunden. Alla inställningar kan åsidosättas per webbplats eller butiksvy."
+Open settings,Öppna inställningar
+Watch the corrections,Följ korrigeringarna
+Turn on Log corrections for a while to see which postcodes customers type and how they were cleaned.,Aktivera Logga korrigeringar ett tag för att se vilka postnummer kunderna skriver och hur de rensades.
+Why,Varför
+"Payment gateways accept only Latin letters, digits, spaces and hyphens in a postcode. Braintree refuses anything else with ""Postal code can only contain letters, numbers, spaces, and hyphens"", and it does so after the customer has already confirmed the payment in the bank app, so the customer sees an accepted payment and no order. Magento only warns about a postcode that does not match the country format; it never stops it.","Betalningsgateways godtar bara latinska bokstäver, siffror, mellanslag och bindestreck i ett postnummer. Braintree avvisar allt annat med ”Postal code can only contain letters, numbers, spaces, and hyphens”, och det sker efter att kunden redan har bekräftat betalningen i bankappen, så kunden ser en godkänd betalning men ingen order. Magento varnar bara för ett postnummer som inte matchar landets format; det stoppar det aldrig."
+What it cleans,Vad som rensas
+Typed,Inskrivet
+Saved,Sparat
+"Letters outside A-Z, such as a Cyrillic А typed instead of a Latin A, are not removed: dropping them would change the postcode silently. The validation rejects them instead, so the customer corrects them.","Bokstäver utanför A-Z, till exempel ett kyrilliskt А som skrivits i stället för ett latinskt A, tas inte bort: att ta bort dem skulle ändra postnumret i tysthet. Valideringen avvisar dem i stället, så att kunden kan rätta dem."
+Validation modes,Valideringslägen
+Mode,Läge
+Rejects,Avvisar
+Strict,Strikt
+"Characters a gateway refuses, a postcode over the maximum length, a format that does not match the country, and an empty postcode where the country requires one.","Tecken som en gateway avvisar, ett postnummer som överskrider maxlängden, ett format som inte matchar landet och ett tomt postnummer där landet kräver ett."
+Standard,Standard
+"The same, except the country format, which stays Magento’s usual warning.","Samma sak, utom landets format, som förblir Magentos vanliga varning."
+Clean only,Endast rensning
+"Nothing: postcodes are cleaned, never refused.","Ingenting: postnummer rensas, avvisas aldrig."
+"The check runs when checkout saves the shipping address, the billing address and the payment information, so the customer sees the message on the address step, before paying. When the quote becomes an order the postcode is only cleaned: a failure there is logged and never stops the order.","Kontrollen körs när kassan sparar leveransadressen, faktureringsadressen och betalningsinformationen, så att kunden ser meddelandet i adressteget, innan betalningen. När kundvagnen blir en order rensas postnumret bara: ett fel i det skedet loggas och stoppar aldrig ordern."
+"The country formats are Magento’s own, from Magento_Directory. A country Magento has no format for gets the character and length check only, and the countries in General → Country Options → Zip/Postal Code is Optional for may leave the postcode empty.","Landsformaten är Magentos egna, från Magento_Directory. Ett land som Magento inte har något format för får bara kontrollen av tecken och längd, och länderna i General → Country Options → Zip/Postal Code is Optional for får lämna postnumret tomt."
+Settings,Inställningar
+Enable postcode normalization: on by default.,Aktivera normalisering av postnummer: på som standard.
+Validation mode: Strict by default.,Valideringsläge: Strikt som standard.
+"Maximum length: 10 characters by default, spaces and hyphens included.","Maximal längd: 10 tecken som standard, inklusive mellanslag och bindestreck."
+Log corrections: off by default; writes each changed postcode to var/log/smcstylus_postcodenormalizer.log.,Logga korrigeringar: av som standard; skriver varje ändrat postnummer till var/log/smcstylus_postcodenormalizer.log.
+"Every setting can differ per website or Store View; the store view of the quote decides, including guest REST checkout requests.","Varje inställning kan skilja sig per webbplats eller butiksvy; kundvagnens butiksvy avgör, även för REST-kassaförfrågningar från gäster."
+SMCstylus Postcode Normalizer - About,SMCstylus Postcode Normalizer - Om
+SMCstylus Postcode Normalizer - Help,SMCstylus Postcode Normalizer - Hjälp
+Please enter a postal code.,Ange ett postnummer.
+"The postal code ""%1"" can contain only Latin letters, digits, spaces and hyphens, %2 characters at most.","Postnumret ”%1” får bara innehålla latinska bokstäver, siffror, mellanslag och bindestreck, högst %2 tecken."
+"The postal code ""%1"" is not valid for the selected country, for example: %2.","Postnumret ”%1” är inte giltigt för det valda landet, till exempel: %2."
+"Strict: characters, length and the country format","Strikt: tecken, längd och landets format"
+Standard: characters and length; the country format is only a warning,Standard: tecken och längd; landets format är bara en varning
+Clean only: never reject a postcode,Endast rensning: avvisa aldrig ett postnummer
+SMCstylus Postcode Normalizer,SMCstylus Postcode Normalizer
+Enable postcode normalization,Aktivera normalisering av postnummer
+"Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.","Rensar fakturerings- och leveranspostnumret i kassan: tar bort symboler som <code>*</code>, omvandlar siffror med full bredd och andra icke-latinska siffror till 0-9 och gör bokstäver versala, så att en betalningsgateway som Braintree inte avvisar betalningen."
+Validation mode,Valideringsläge
+"Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.","Kontrolleras när kunden sparar adressen, före betalningssteget. Strikt kräver även det format som Magento känner till för landet (RO: 6 siffror, DE: 5 siffror); länder utan känt format får bara kontrollen av tecken och längd. Endast rensning stoppar aldrig kunden."
+Maximum length,Maximal längd
+"Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.","Antal tecken som tillåts efter rensning, inklusive mellanslag och bindestreck. Standard är 10, vilket räcker för alla nationella postnummerformat, till exempel ett amerikanskt ZIP+4 som 12345-6789."
+Log corrections,Logga korrigeringar
+"Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.","Skriver varje ändrat postnummer, före och efter, till <code>var/log/smcstylus_postcodenormalizer.log</code>."
+Postcode Normalizer,Postcode Normalizer
+Help,Hjälp
+About,Om
+Configuration,Konfiguration
+"Postcode Normalizer","Postcode Normalizer"

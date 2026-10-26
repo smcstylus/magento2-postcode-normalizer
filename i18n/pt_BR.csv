@@ -1,0 +1,57 @@
+Checkout postcodes,Códigos postais no checkout
+Cleans what customers type,Limpa o que os clientes inserem
+"Removes symbols such as *, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, on billing and shipping addresses, including the final quote-to-order conversion.","Remove símbolos como *, converte dígitos de largura total e outros dígitos não latinos em 0-9 e coloca as letras em maiúsculas, nos endereços de cobrança e de entrega, incluindo a conversão final do quote em pedido."
+Stops gateway refusals early,Evita recusas do gateway logo de início
+"A postcode a payment gateway such as Braintree would refuse is rejected when the address is saved, before the customer confirms the payment with the bank.","Um código postal que um gateway de pagamento como o Braintree recusaria é rejeitado ao gravar o endereço, antes de o cliente confirmar o pagamento com o banco."
+Worldwide,Em todo o mundo
+Uses the postcode formats Magento already knows for each country; countries without a postcode are accepted empty.,Usa os formatos de código postal que o Magento já conhece para cada país; os países sem código postal podem deixá-lo vazio.
+Choose the validation mode,Escolha o modo de validação
+"Strict checks the country format too, Standard only the characters and length, Clean only never stops a customer. Override any setting per website or Store View.","Estrito verifica também o formato do país, Padrão apenas os caracteres e o comprimento, Apenas limpeza nunca impede o cliente de avançar. Qualquer configuração pode ser substituída por website ou por Store View."
+Open settings,Abrir as configurações
+Watch the corrections,Acompanhe as correções
+Turn on Log corrections for a while to see which postcodes customers type and how they were cleaned.,Ative Gravar correções no log durante algum tempo para ver que códigos postais os clientes inserem e como foram limpos.
+Why,Motivo
+"Payment gateways accept only Latin letters, digits, spaces and hyphens in a postcode. Braintree refuses anything else with ""Postal code can only contain letters, numbers, spaces, and hyphens"", and it does so after the customer has already confirmed the payment in the bank app, so the customer sees an accepted payment and no order. Magento only warns about a postcode that does not match the country format; it never stops it.","Os gateways de pagamento só aceitam letras latinas, dígitos, espaços e traços no código postal. O Braintree recusa todo o resto com ""Postal code can only contain letters, numbers, spaces, and hyphens"", e isso acontece depois de o cliente já ter confirmado o pagamento na app do banco: o cliente vê um pagamento aprovado e nenhum pedido. O Magento só avisa quando um código postal não corresponde ao formato do país; nunca o bloqueia."
+What it cleans,O que é limpo
+Typed,Inserido
+Saved,Gravado
+"Letters outside A-Z, such as a Cyrillic А typed instead of a Latin A, are not removed: dropping them would change the postcode silently. The validation rejects them instead, so the customer corrects them.","As letras fora de A-Z, como um А cirílico inserido em vez de um A latino, não são removidas: retirá-las alteraria o código postal sem aviso. Em vez disso, são rejeitadas pela validação, para que o cliente as corrija."
+Validation modes,Modos de validação
+Mode,Modo
+Rejects,Rejeita
+Strict,Estrito
+"Characters a gateway refuses, a postcode over the maximum length, a format that does not match the country, and an empty postcode where the country requires one.","Os caracteres que um gateway recusa, um código postal acima do comprimento máximo, um formato que não corresponde ao país e um código postal vazio quando o país o exige."
+Standard,Padrão
+"The same, except the country format, which stays Magento’s usual warning.","O mesmo, exceto o formato do país, que permanece o aviso habitual do Magento."
+Clean only,Apenas limpeza
+"Nothing: postcodes are cleaned, never refused.","Nada: os códigos postais são limpos, nunca recusados."
+"The check runs when checkout saves the shipping address, the billing address and the payment information, so the customer sees the message on the address step, before paying. When the quote becomes an order the postcode is only cleaned: a failure there is logged and never stops the order.","A verificação é feita quando o checkout grava o endereço de entrega, o endereço de cobrança e as informações de pagamento, por isso o cliente vê a mensagem na etapa do endereço, antes de pagar. Quando o quote se torna um pedido, o código postal é apenas limpo: uma falha nesse momento é gravada no log e nunca impede o pedido."
+"The country formats are Magento’s own, from Magento_Directory. A country Magento has no format for gets the character and length check only, and the countries in General → Country Options → Zip/Postal Code is Optional for may leave the postcode empty.","Os formatos por país são os do próprio Magento, de Magento_Directory. Um país para o qual o Magento não tem formato recebe apenas a verificação de caracteres e comprimento, e os países em General → Country Options → Zip/Postal Code is Optional for podem deixar o código postal vazio."
+Settings,Configurações
+Enable postcode normalization: on by default.,Ativar a normalização do código postal: ativado por padrão.
+Validation mode: Strict by default.,Modo de validação: Estrito por padrão.
+"Maximum length: 10 characters by default, spaces and hyphens included.","Comprimento máximo: 10 caracteres por padrão, incluindo espaços e traços."
+Log corrections: off by default; writes each changed postcode to var/log/smcstylus_postcodenormalizer.log.,Gravar correções no log: desativado por padrão; grava cada código postal alterado em var/log/smcstylus_postcodenormalizer.log.
+"Every setting can differ per website or Store View; the store view of the quote decides, including guest REST checkout requests.","Cada configuração pode variar por website ou por Store View; quem decide é a Store View do quote, inclusive nas chamadas REST de checkout de convidado."
+SMCstylus Postcode Normalizer - About,SMCstylus Postcode Normalizer - Sobre
+SMCstylus Postcode Normalizer - Help,SMCstylus Postcode Normalizer - Ajuda
+Please enter a postal code.,"Por favor, insira um código postal."
+"The postal code ""%1"" can contain only Latin letters, digits, spaces and hyphens, %2 characters at most.","O código postal “%1” só pode conter letras latinas, dígitos, espaços e traços, com no máximo %2 caracteres."
+"The postal code ""%1"" is not valid for the selected country, for example: %2.","O código postal “%1” não é válido para o país selecionado, por exemplo: %2."
+"Strict: characters, length and the country format","Estrito: caracteres, comprimento e formato do país"
+Standard: characters and length; the country format is only a warning,Padrão: caracteres e comprimento; o formato do país é apenas um aviso
+Clean only: never reject a postcode,Apenas limpeza: nunca rejeitar um código postal
+SMCstylus Postcode Normalizer,SMCstylus Postcode Normalizer
+Enable postcode normalization,Ativar a normalização do código postal
+"Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.","Limpa o código postal de cobrança e de entrega no checkout: remove símbolos como <code>*</code>, converte dígitos de largura total e outros dígitos não latinos em 0-9 e coloca as letras em maiúsculas, para que um gateway de pagamento como o Braintree não recuse o pagamento."
+Validation mode,Modo de validação
+"Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.","Verificado quando o cliente grava o endereço, antes da etapa de pagamento. Estrito exige também o formato que o Magento conhece para o país (RO: 6 dígitos, DE: 5 dígitos); os países sem formato conhecido recebem apenas a verificação de caracteres e comprimento. Apenas limpeza nunca impede o cliente de avançar."
+Maximum length,Comprimento máximo
+"Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.","Caracteres permitidos após a limpeza, incluindo espaços e traços. Por padrão, 10, o que cobre todos os formatos nacionais de código postal, por exemplo um ZIP+4 dos EUA como 12345-6789."
+Log corrections,Gravar correções no log
+"Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.","Grava cada código postal alterado, antes e depois, em <code>var/log/smcstylus_postcodenormalizer.log</code>."
+Postcode Normalizer,Postcode Normalizer
+Help,Ajuda
+About,Sobre
+Configuration,Configuração
+"Postcode Normalizer","Postcode Normalizer"

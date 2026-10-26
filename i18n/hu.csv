@@ -1,0 +1,57 @@
+Checkout postcodes,Irányítószámok a pénztárban
+Cleans what customers type,"Megtisztítja, amit a vásárlók beírnak"
+"Removes symbols such as *, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, on billing and shipping addresses, including the final quote-to-order conversion.","Eltávolítja az olyan szimbólumokat, mint a *, a teljes szélességű és más nem latin számjegyeket 0-9 számjegyekké alakítja, a betűket pedig nagybetűssé teszi a számlázási és szállítási címekben, a kosár rendeléssé alakításának utolsó lépésében is."
+Stops gateway refusals early,Megelőzi a fizetési átjáró elutasításait
+"A postcode a payment gateway such as Braintree would refuse is rejected when the address is saved, before the customer confirms the payment with the bank.","Az az irányítószám, amelyet egy fizetési átjáró, például a Braintree elutasítana, már a cím mentésekor elutasításra kerül, mielőtt a vásárló jóváhagyná a fizetést a bankjánál."
+Worldwide,Világszerte
+Uses the postcode formats Magento already knows for each country; countries without a postcode are accepted empty.,A Magento által országonként már ismert irányítószám-formátumokat használja; az irányítószám nélküli országoknál az üres mező is elfogadott.
+Choose the validation mode,Válassza ki az ellenőrzési módot
+"Strict checks the country format too, Standard only the characters and length, Clean only never stops a customer. Override any setting per website or Store View.","A Szigorú az ország formátumát is ellenőrzi, a Normál csak a karaktereket és a hosszt, a Csak tisztítás pedig soha nem állítja meg a vásárlót. Bármely beállítás felülírható webhelyenként vagy áruháznézetenként."
+Open settings,Beállítások megnyitása
+Watch the corrections,Kövesse a javításokat
+Turn on Log corrections for a while to see which postcodes customers type and how they were cleaned.,"Kapcsolja be egy időre a Javítások naplózása beállítást, hogy lássa, milyen irányítószámokat írnak be a vásárlók, és hogyan lettek megtisztítva."
+Why,Miért
+"Payment gateways accept only Latin letters, digits, spaces and hyphens in a postcode. Braintree refuses anything else with ""Postal code can only contain letters, numbers, spaces, and hyphens"", and it does so after the customer has already confirmed the payment in the bank app, so the customer sees an accepted payment and no order. Magento only warns about a postcode that does not match the country format; it never stops it.","A fizetési átjárók az irányítószámban csak latin betűket, számjegyeket, szóközöket és kötőjeleket fogadnak el. A Braintree minden mást a „Postal code can only contain letters, numbers, spaces, and hyphens” üzenettel utasít el, és ezt azután teszi, hogy a vásárló már jóváhagyta a fizetést a banki alkalmazásban, így a vásárló elfogadott fizetést lát, rendelést viszont nem. A Magento csak figyelmeztet, ha egy irányítószám nem felel meg az ország formátumának; soha nem állítja meg."
+What it cleans,Mit tisztít meg
+Typed,Beírva
+Saved,Mentve
+"Letters outside A-Z, such as a Cyrillic А typed instead of a Latin A, are not removed: dropping them would change the postcode silently. The validation rejects them instead, so the customer corrects them.","Az A-Z tartományon kívüli betűket, például a latin A helyett beírt cirill А-t, nem távolítja el: elhagyásuk észrevétlenül megváltoztatná az irányítószámot. Ehelyett az ellenőrzés elutasítja őket, így a vásárló kijavíthatja."
+Validation modes,Ellenőrzési módok
+Mode,Mód
+Rejects,Elutasítja
+Strict,Szigorú
+"Characters a gateway refuses, a postcode over the maximum length, a format that does not match the country, and an empty postcode where the country requires one.","Az átjáró által elutasított karaktereket, a maximális hosszt meghaladó irányítószámot, az országnak nem megfelelő formátumot, valamint az üres irányítószámot ott, ahol az ország megköveteli."
+Standard,Normál
+"The same, except the country format, which stays Magento’s usual warning.","Ugyanezt, kivéve az ország formátumát, amely a Magento szokásos figyelmeztetése marad."
+Clean only,Csak tisztítás
+"Nothing: postcodes are cleaned, never refused.","Semmit: az irányítószámokat megtisztítja, de soha nem utasítja el."
+"The check runs when checkout saves the shipping address, the billing address and the payment information, so the customer sees the message on the address step, before paying. When the quote becomes an order the postcode is only cleaned: a failure there is logged and never stops the order.","Az ellenőrzés akkor fut le, amikor a pénztár menti a szállítási címet, a számlázási címet és a fizetési adatokat, így a vásárló még fizetés előtt, a cím lépésénél látja az üzenetet. Amikor a kosárból rendelés lesz, az irányítószám csak tisztításra kerül: az ott fellépő hibát naplózza, és soha nem állítja meg a rendelést."
+"The country formats are Magento’s own, from Magento_Directory. A country Magento has no format for gets the character and length check only, and the countries in General → Country Options → Zip/Postal Code is Optional for may leave the postcode empty.","Az országformátumok a Magento saját formátumai, a Magento_Directory modulból. Az az ország, amelyhez a Magento nem ismer formátumot, csak karakter- és hosszellenőrzést kap, a General → Country Options → Zip/Postal Code is Optional for alatt felsorolt országokban pedig az irányítószám üresen hagyható."
+Settings,Beállítások
+Enable postcode normalization: on by default.,Irányítószám-normalizálás engedélyezése: alapértelmezés szerint bekapcsolva.
+Validation mode: Strict by default.,Ellenőrzési mód: alapértelmezés szerint Szigorú.
+"Maximum length: 10 characters by default, spaces and hyphens included.","Maximális hossz: alapértelmezés szerint 10 karakter, szóközökkel és kötőjelekkel együtt."
+Log corrections: off by default; writes each changed postcode to var/log/smcstylus_postcodenormalizer.log.,Javítások naplózása: alapértelmezés szerint kikapcsolva; minden módosított irányítószámot a var/log/smcstylus_postcodenormalizer.log fájlba ír.
+"Every setting can differ per website or Store View; the store view of the quote decides, including guest REST checkout requests.","Minden beállítás eltérhet webhelyenként vagy áruháznézetenként; a kosár áruháznézete dönt, a vendégként leadott REST pénztárkéréseknél is."
+SMCstylus Postcode Normalizer - About,SMCstylus Postcode Normalizer - Névjegy
+SMCstylus Postcode Normalizer - Help,SMCstylus Postcode Normalizer - Súgó
+Please enter a postal code.,"Kérjük, adja meg az irányítószámot."
+"The postal code ""%1"" can contain only Latin letters, digits, spaces and hyphens, %2 characters at most.","A megadott irányítószám („%1”) csak latin betűket, számjegyeket, szóközöket és kötőjeleket tartalmazhat, legfeljebb %2 karakter hosszan."
+"The postal code ""%1"" is not valid for the selected country, for example: %2.","A megadott irányítószám („%1”) nem érvényes a kiválasztott országban, példa: %2."
+"Strict: characters, length and the country format","Szigorú: karakterek, hossz és az ország formátuma"
+Standard: characters and length; the country format is only a warning,Normál: karakterek és hossz; az ország formátuma csak figyelmeztetés
+Clean only: never reject a postcode,Csak tisztítás: soha nem utasít el irányítószámot
+SMCstylus Postcode Normalizer,SMCstylus Postcode Normalizer
+Enable postcode normalization,Irányítószám-normalizálás engedélyezése
+"Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.","Megtisztítja a számlázási és szállítási irányítószámot a pénztárban: eltávolítja az olyan szimbólumokat, mint a <code>*</code>, a teljes szélességű és más nem latin számjegyeket 0-9 számjegyekké alakítja, a betűket pedig nagybetűssé teszi, hogy egy fizetési átjáró, például a Braintree ne utasítsa el a fizetést."
+Validation mode,Ellenőrzési mód
+"Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.","Az ellenőrzés akkor történik, amikor a vásárló menti a címet, a fizetési lépés előtt. A Szigorú mód a Magento által az országhoz ismert formátumot is megköveteli (RO: 6 számjegy, DE: 5 számjegy); az ismert formátum nélküli országok csak karakter- és hosszellenőrzést kapnak. A Csak tisztítás soha nem állítja meg a vásárlót."
+Maximum length,Maximális hossz
+"Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.","A tisztítás után megengedett karakterek száma, szóközökkel és kötőjelekkel együtt. Alapértelmezés: 10, ami minden nemzeti irányítószám-formátumhoz elegendő, például egy amerikai ZIP+4 formátumhoz, mint a 12345-6789."
+Log corrections,Javítások naplózása
+"Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.",Minden módosított irányítószámot a módosítás előtti és utáni állapotban a <code>var/log/smcstylus_postcodenormalizer.log</code> fájlba ír.
+Postcode Normalizer,Postcode Normalizer
+Help,Súgó
+About,Névjegy
+Configuration,Konfiguráció
+"Postcode Normalizer","Postcode Normalizer"

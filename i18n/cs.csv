@@ -1,0 +1,57 @@
+Checkout postcodes,PSČ v pokladně
+Cleans what customers type,"Čistí, co zákazníci zadají"
+"Removes symbols such as *, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, on billing and shipping addresses, including the final quote-to-order conversion.","Odstraňuje symboly jako *, převádí číslice plné šířky a další nelatinkové číslice na 0-9 a mění písmena na velká ve fakturačních i doručovacích adresách, včetně závěrečného převodu košíku na objednávku."
+Stops gateway refusals early,Předchází zamítnutí platební bránou
+"A postcode a payment gateway such as Braintree would refuse is rejected when the address is saved, before the customer confirms the payment with the bank.","PSČ, které by platební brána jako Braintree odmítla, je zamítnuto už při uložení adresy, dříve než zákazník potvrdí platbu v bance."
+Worldwide,Celosvětově
+Uses the postcode formats Magento already knows for each country; countries without a postcode are accepted empty.,"Používá formáty PSČ, které Magento pro každou zemi už zná; u zemí bez PSČ je přijato prázdné pole."
+Choose the validation mode,Zvolte režim ověřování
+"Strict checks the country format too, Standard only the characters and length, Clean only never stops a customer. Override any setting per website or Store View.","Přísný kontroluje i formát země, Standardní jen znaky a délku, Pouze čištění zákazníka nikdy nezastaví. Každé nastavení lze přepsat pro web nebo pohled obchodu."
+Open settings,Otevřít nastavení
+Watch the corrections,Sledujte opravy
+Turn on Log corrections for a while to see which postcodes customers type and how they were cleaned.,"Na nějakou dobu zapněte Zaznamenávat opravy a uvidíte, jaká PSČ zákazníci zadávají a jak byla vyčištěna."
+Why,Proč
+"Payment gateways accept only Latin letters, digits, spaces and hyphens in a postcode. Braintree refuses anything else with ""Postal code can only contain letters, numbers, spaces, and hyphens"", and it does so after the customer has already confirmed the payment in the bank app, so the customer sees an accepted payment and no order. Magento only warns about a postcode that does not match the country format; it never stops it.","Platební brány přijímají v PSČ pouze latinková písmena, číslice, mezery a spojovníky. Braintree vše ostatní odmítne hlášením „Postal code can only contain letters, numbers, spaces, and hyphens“, a to až poté, co zákazník platbu potvrdil v bankovní aplikaci, takže zákazník vidí přijatou platbu, ale žádnou objednávku. Magento na PSČ neodpovídající formátu země pouze upozorní; nikdy ho nezastaví."
+What it cleans,Co se čistí
+Typed,Zadáno
+Saved,Uloženo
+"Letters outside A-Z, such as a Cyrillic А typed instead of a Latin A, are not removed: dropping them would change the postcode silently. The validation rejects them instead, so the customer corrects them.","Písmena mimo A-Z, například cyrilické А zadané místo latinkového A, se neodstraňují: jejich vypuštění by PSČ tiše změnilo. Ověření je místo toho odmítne, aby je zákazník opravil."
+Validation modes,Režimy ověřování
+Mode,Režim
+Rejects,Odmítá
+Strict,Přísný
+"Characters a gateway refuses, a postcode over the maximum length, a format that does not match the country, and an empty postcode where the country requires one.","Znaky, které brána odmítá, PSČ delší než maximální délka, formát neodpovídající zemi a prázdné PSČ tam, kde ho země vyžaduje."
+Standard,Standardní
+"The same, except the country format, which stays Magento’s usual warning.","Totéž, kromě formátu země, který zůstává obvyklým upozorněním Magento."
+Clean only,Pouze čištění
+"Nothing: postcodes are cleaned, never refused.","Nic: PSČ se čistí, nikdy neodmítají."
+"The check runs when checkout saves the shipping address, the billing address and the payment information, so the customer sees the message on the address step, before paying. When the quote becomes an order the postcode is only cleaned: a failure there is logged and never stops the order.","Kontrola probíhá, když pokladna ukládá doručovací adresu, fakturační adresu a platební údaje, takže zákazník vidí hlášení v kroku adresy, ještě před platbou. Když se z košíku stává objednávka, PSČ se pouze vyčistí: chyba v tomto kroku se zaznamená do logu a objednávku nikdy nezastaví."
+"The country formats are Magento’s own, from Magento_Directory. A country Magento has no format for gets the character and length check only, and the countries in General → Country Options → Zip/Postal Code is Optional for may leave the postcode empty.","Formáty zemí jsou vlastní formáty Magento z Magento_Directory. Země, pro kterou Magento nemá formát, projde jen kontrolou znaků a délky, a země uvedené v General → Country Options → Zip/Postal Code is Optional for mohou PSČ nechat prázdné."
+Settings,Nastavení
+Enable postcode normalization: on by default.,Povolit normalizaci PSČ: ve výchozím stavu zapnuto.
+Validation mode: Strict by default.,Režim ověřování: ve výchozím stavu Přísný.
+"Maximum length: 10 characters by default, spaces and hyphens included.","Maximální délka: ve výchozím stavu 10 znaků, včetně mezer a spojovníků."
+Log corrections: off by default; writes each changed postcode to var/log/smcstylus_postcodenormalizer.log.,Zaznamenávat opravy: ve výchozím stavu vypnuto; zapisuje každé změněné PSČ do var/log/smcstylus_postcodenormalizer.log.
+"Every setting can differ per website or Store View; the store view of the quote decides, including guest REST checkout requests.","Každé nastavení se může lišit pro web nebo pohled obchodu; rozhoduje pohled obchodu košíku, a to i u požadavků REST na pokladnu pro hosty."
+SMCstylus Postcode Normalizer - About,SMCstylus Postcode Normalizer - O modulu
+SMCstylus Postcode Normalizer - Help,SMCstylus Postcode Normalizer - Nápověda
+Please enter a postal code.,Zadejte prosím PSČ.
+"The postal code ""%1"" can contain only Latin letters, digits, spaces and hyphens, %2 characters at most.","PSČ „%1“ může obsahovat pouze latinková písmena, číslice, mezery a spojovníky, nejvýše %2 znaků."
+"The postal code ""%1"" is not valid for the selected country, for example: %2.","PSČ „%1“ není pro vybranou zemi platné, příklad: %2."
+"Strict: characters, length and the country format","Přísný: znaky, délka a formát země"
+Standard: characters and length; the country format is only a warning,Standardní: znaky a délka; formát země je jen upozornění
+Clean only: never reject a postcode,Pouze čištění: PSČ nikdy neodmítat
+SMCstylus Postcode Normalizer,SMCstylus Postcode Normalizer
+Enable postcode normalization,Povolit normalizaci PSČ
+"Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.","Čistí fakturační a doručovací PSČ v pokladně: odstraňuje symboly jako <code>*</code>, převádí číslice plné šířky a další nelatinkové číslice na 0-9 a mění písmena na velká, aby platební brána jako Braintree platbu neodmítla."
+Validation mode,Režim ověřování
+"Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.","Kontroluje se, když zákazník ukládá adresu, před krokem platby. Přísný navíc vyžaduje formát, který Magento pro danou zemi zná (RO: 6 číslic, DE: 5 číslic); země bez známého formátu projdou jen kontrolou znaků a délky. Pouze čištění zákazníka nikdy nezastaví."
+Maximum length,Maximální délka
+"Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.","Počet znaků povolených po vyčištění, včetně mezer a spojovníků. Výchozí hodnota je 10, což pokryje každý národní formát PSČ, například americký ZIP+4 jako 12345-6789."
+Log corrections,Zaznamenávat opravy
+"Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.","Zapisuje každé změněné PSČ, před změnou i po ní, do <code>var/log/smcstylus_postcodenormalizer.log</code>."
+Postcode Normalizer,Postcode Normalizer
+Help,Nápověda
+About,O modulu
+Configuration,Konfigurace
+"Postcode Normalizer","Postcode Normalizer"

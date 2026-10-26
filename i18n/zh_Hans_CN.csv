@@ -1,0 +1,57 @@
+Checkout postcodes,结账邮政编码
+Cleans what customers type,清理客户输入的内容
+"Removes symbols such as *, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, on billing and shipping addresses, including the final quote-to-order conversion.",删除 * 等符号，将全角数字和其他非拉丁数字转换为 0-9，并将字母转为大写，适用于账单地址和收货地址，包括报价最终转换为订单时。
+Stops gateway refusals early,提前避免支付网关拒绝
+"A postcode a payment gateway such as Braintree would refuse is rejected when the address is saved, before the customer confirms the payment with the bank.",Braintree 等支付网关会拒绝的邮政编码，会在保存地址时即被拒绝，早于客户在银行确认付款。
+Worldwide,全球适用
+Uses the postcode formats Magento already knows for each country; countries without a postcode are accepted empty.,使用 Magento 已知的各国邮政编码格式；没有邮政编码的国家允许留空。
+Choose the validation mode,选择验证模式
+"Strict checks the country format too, Standard only the characters and length, Clean only never stops a customer. Override any setting per website or Store View.",严格模式还会检查国家格式，标准模式只检查字符和长度，仅清理模式从不阻止客户。每项设置都可以按网站或 Store View 覆盖。
+Open settings,打开设置
+Watch the corrections,查看更正记录
+Turn on Log corrections for a while to see which postcodes customers type and how they were cleaned.,暂时开启“记录更正”，即可查看客户输入了哪些邮政编码以及它们是如何被清理的。
+Why,原因
+"Payment gateways accept only Latin letters, digits, spaces and hyphens in a postcode. Braintree refuses anything else with ""Postal code can only contain letters, numbers, spaces, and hyphens"", and it does so after the customer has already confirmed the payment in the bank app, so the customer sees an accepted payment and no order. Magento only warns about a postcode that does not match the country format; it never stops it.","支付网关只接受邮政编码中的拉丁字母、数字、空格和连字符。Braintree 会以“Postal code can only contain letters, numbers, spaces, and hyphens”拒绝其他任何内容，而且是在客户已在银行应用中确认付款之后才拒绝，因此客户看到付款已成功，却没有生成订单。Magento 只会对不符合国家格式的邮政编码发出警告，从不阻止。"
+What it cleans,清理内容
+Typed,输入
+Saved,保存
+"Letters outside A-Z, such as a Cyrillic А typed instead of a Latin A, are not removed: dropping them would change the postcode silently. The validation rejects them instead, so the customer corrects them.",A-Z 以外的字母（例如用西里尔字母 А 代替拉丁字母 A）不会被删除：删除它们会悄无声息地改变邮政编码。验证会拒绝它们，由客户自行更正。
+Validation modes,验证模式
+Mode,模式
+Rejects,拒绝内容
+Strict,严格
+"Characters a gateway refuses, a postcode over the maximum length, a format that does not match the country, and an empty postcode where the country requires one.",网关拒绝的字符、超过最大长度的邮政编码、与国家不符的格式，以及在国家要求填写时为空的邮政编码。
+Standard,标准
+"The same, except the country format, which stays Magento’s usual warning.",同上，但不检查国家格式，国家格式仍为 Magento 的常规警告。
+Clean only,仅清理
+"Nothing: postcodes are cleaned, never refused.",无：邮政编码只会被清理，从不被拒绝。
+"The check runs when checkout saves the shipping address, the billing address and the payment information, so the customer sees the message on the address step, before paying. When the quote becomes an order the postcode is only cleaned: a failure there is logged and never stops the order.",检查在结账保存收货地址、账单地址和付款信息时执行，因此客户会在付款前的地址步骤中看到提示。报价转换为订单时，邮政编码只会被清理：此时的失败会被记录到日志中，绝不会阻止订单。
+"The country formats are Magento’s own, from Magento_Directory. A country Magento has no format for gets the character and length check only, and the countries in General → Country Options → Zip/Postal Code is Optional for may leave the postcode empty.",国家格式来自 Magento 自身的 Magento_Directory。Magento 没有格式的国家只进行字符和长度检查，而 General → Country Options → Zip/Postal Code is Optional for 中列出的国家可以将邮政编码留空。
+Settings,设置
+Enable postcode normalization: on by default.,启用邮政编码规范化：默认开启。
+Validation mode: Strict by default.,验证模式：默认为严格。
+"Maximum length: 10 characters by default, spaces and hyphens included.",最大长度：默认 10 个字符，包括空格和连字符。
+Log corrections: off by default; writes each changed postcode to var/log/smcstylus_postcodenormalizer.log.,记录更正：默认关闭；将每个被修改的邮政编码写入 var/log/smcstylus_postcodenormalizer.log。
+"Every setting can differ per website or Store View; the store view of the quote decides, including guest REST checkout requests.",每项设置都可以按网站或 Store View 单独配置；以报价所属的 Store View 为准，包括访客 REST 结账请求。
+SMCstylus Postcode Normalizer - About,SMCstylus Postcode Normalizer - 关于
+SMCstylus Postcode Normalizer - Help,SMCstylus Postcode Normalizer - 帮助
+Please enter a postal code.,请输入邮政编码。
+"The postal code ""%1"" can contain only Latin letters, digits, spaces and hyphens, %2 characters at most.",邮政编码“%1”只能包含拉丁字母（A–Z）、半角数字 0-9、空格和连字符，最多 %2 个字符。
+"The postal code ""%1"" is not valid for the selected country, for example: %2.",邮政编码“%1”对所选国家无效，示例：%2。
+"Strict: characters, length and the country format",严格：字符、长度和国家格式
+Standard: characters and length; the country format is only a warning,标准：字符和长度；国家格式仅作警告
+Clean only: never reject a postcode,仅清理：从不拒绝邮政编码
+SMCstylus Postcode Normalizer,SMCstylus Postcode Normalizer
+Enable postcode normalization,启用邮政编码规范化
+"Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.",在结账时清理账单和收货邮政编码：删除 <code>*</code> 等符号，将全角数字和其他非拉丁数字转换为 0-9，并将字母转为大写，避免 Braintree 等支付网关拒绝付款。
+Validation mode,验证模式
+"Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.",在客户保存地址时（付款步骤之前）检查。严格模式还要求符合 Magento 已知的该国家格式（RO: 6 位数字，DE: 5 位数字）；没有已知格式的国家只进行字符和长度检查。仅清理模式从不阻止客户。
+Maximum length,最大长度
+"Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.",清理后允许的字符数，包括空格和连字符。默认值为 10，可满足所有国家的邮政编码格式，例如美国的 ZIP+4（如 12345-6789）。
+Log corrections,记录更正
+"Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.",将每个被修改的邮政编码（修改前和修改后）写入 <code>var/log/smcstylus_postcodenormalizer.log</code>。
+Postcode Normalizer,Postcode Normalizer
+Help,帮助
+About,关于
+Configuration,配置
+"Postcode Normalizer","Postcode Normalizer"

@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_PostcodeNormalizer
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-postcode-normalizer
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_PostcodeNormalizer::root"
+             title="Postcode Normalizer"
+             module="SMCstylus_PostcodeNormalizer"
+             parent="SMCstylus_MainCore::root"
+             sortOrder="200"
+             resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_PostcodeNormalizer::config"
+             title="Settings"
+             module="SMCstylus_PostcodeNormalizer"
+             parent="SMCstylus_PostcodeNormalizer::root"
+             action="adminhtml/system_config/edit/section/smc_postcode_normalizer"
+             sortOrder="10"
+             resource="SMCstylus_PostcodeNormalizer::config"/>
+        <add id="SMCstylus_PostcodeNormalizer::help"
+             title="Help"
+             module="SMCstylus_PostcodeNormalizer"
+             parent="SMCstylus_PostcodeNormalizer::root"
+             action="smcpostcodenormalizer/help/index"
+             sortOrder="20"
+             resource="SMCstylus_PostcodeNormalizer::help"/>
+        <add id="SMCstylus_PostcodeNormalizer::about"
+             title="About"
+             module="SMCstylus_PostcodeNormalizer"
+             parent="SMCstylus_PostcodeNormalizer::root"
+             action="smcpostcodenormalizer/about/index"
+             sortOrder="30"
+             resource="SMCstylus_PostcodeNormalizer::about"/>
+    </menu>
+</config>

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_PostcodeNormalizer
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-postcode-normalizer
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Model\ShippingInformationManagement">
+        <plugin name="smcstylus_postcode_normalizer_shipping_information"
+                type="SMCstylus\PostcodeNormalizer\Plugin\NormalizeShippingInformation"
+                sortOrder="5"/>
+    </type>
+    <type name="Magento\Quote\Model\BillingAddressManagement">
+        <plugin name="smcstylus_postcode_normalizer_billing_address"
+                type="SMCstylus\PostcodeNormalizer\Plugin\NormalizeBillingAddress"
+                sortOrder="5"/>
+    </type>
+    <type name="Magento\Checkout\Model\PaymentInformationManagement">
+        <plugin name="smcstylus_postcode_normalizer_payment_information"
+                type="SMCstylus\PostcodeNormalizer\Plugin\NormalizePaymentInformation"
+                sortOrder="5"/>
+    </type>
+    <type name="Magento\Checkout\Model\GuestPaymentInformationManagement">
+        <plugin name="smcstylus_postcode_normalizer_guest_payment_information"
+                type="SMCstylus\PostcodeNormalizer\Plugin\NormalizeGuestPaymentInformation"
+                sortOrder="5"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Address\ToOrderAddress">
+        <plugin name="smcstylus_postcode_normalizer_order_address"
+                type="SMCstylus\PostcodeNormalizer\Plugin\NormalizeOrderAddress"
+                sortOrder="5"/>
+    </type>
+</config>

@@ -1,0 +1,57 @@
+Checkout postcodes,체크아웃 우편번호
+Cleans what customers type,고객 입력값 정리
+"Removes symbols such as *, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, on billing and shipping addresses, including the final quote-to-order conversion.","* 같은 기호를 제거하고, 전각 숫자 및 기타 비라틴 숫자를 0-9로 변환하며, 영문자를 대문자로 바꿉니다. 청구지 및 배송지 주소에 적용되며, 견적이 최종적으로 주문으로 전환될 때도 포함됩니다."
+Stops gateway refusals early,결제 게이트웨이 거부를 미리 방지
+"A postcode a payment gateway such as Braintree would refuse is rejected when the address is saved, before the customer confirms the payment with the bank.","Braintree 같은 결제 게이트웨이가 거부할 우편번호는 고객이 은행에서 결제를 승인하기 전, 주소를 저장할 때 거부됩니다."
+Worldwide,전 세계 지원
+Uses the postcode formats Magento already knows for each country; countries without a postcode are accepted empty.,Magento가 이미 알고 있는 국가별 우편번호 형식을 사용합니다. 우편번호가 없는 국가는 빈 값이 허용됩니다.
+Choose the validation mode,검증 모드 선택
+"Strict checks the country format too, Standard only the characters and length, Clean only never stops a customer. Override any setting per website or Store View.","엄격은 국가 형식까지 검사하고, 표준은 문자와 길이만 검사하며, 정리만은 고객을 절대 막지 않습니다. 모든 설정은 웹사이트 또는 Store View별로 재정의할 수 있습니다."
+Open settings,설정 열기
+Watch the corrections,수정 내역 확인
+Turn on Log corrections for a while to see which postcodes customers type and how they were cleaned.,'수정 내용 기록'을 잠시 켜 두면 고객이 어떤 우편번호를 입력했고 어떻게 정리되었는지 확인할 수 있습니다.
+Why,이유
+"Payment gateways accept only Latin letters, digits, spaces and hyphens in a postcode. Braintree refuses anything else with ""Postal code can only contain letters, numbers, spaces, and hyphens"", and it does so after the customer has already confirmed the payment in the bank app, so the customer sees an accepted payment and no order. Magento only warns about a postcode that does not match the country format; it never stops it.","결제 게이트웨이는 우편번호에 라틴 문자, 숫자, 공백, 하이픈만 허용합니다. Braintree는 그 밖의 모든 입력을 ""Postal code can only contain letters, numbers, spaces, and hyphens"" 오류로 거부하며, 이는 고객이 이미 은행 앱에서 결제를 승인한 뒤에 일어나므로 고객에게는 결제가 완료된 것으로 보이지만 주문은 생성되지 않습니다. Magento는 국가 형식과 일치하지 않는 우편번호에 경고만 표시할 뿐, 절대 막지 않습니다."
+What it cleans,정리 대상
+Typed,입력값
+Saved,저장값
+"Letters outside A-Z, such as a Cyrillic А typed instead of a Latin A, are not removed: dropping them would change the postcode silently. The validation rejects them instead, so the customer corrects them.",A-Z 이외의 문자(예: 라틴 문자 A 대신 입력한 키릴 문자 А)는 제거되지 않습니다. 제거하면 우편번호가 아무도 모르게 바뀌기 때문입니다. 대신 검증에서 거부되어 고객이 직접 수정합니다.
+Validation modes,검증 모드
+Mode,모드
+Rejects,거부 대상
+Strict,엄격
+"Characters a gateway refuses, a postcode over the maximum length, a format that does not match the country, and an empty postcode where the country requires one.","게이트웨이가 거부하는 문자, 최대 길이를 초과하는 우편번호, 국가와 일치하지 않는 형식, 국가에서 필수인데 비어 있는 우편번호."
+Standard,표준
+"The same, except the country format, which stays Magento’s usual warning.","위와 같지만 국가 형식은 제외되며, 국가 형식은 Magento의 일반 경고로 유지됩니다."
+Clean only,정리만
+"Nothing: postcodes are cleaned, never refused.",없음: 우편번호는 정리될 뿐 거부되지 않습니다.
+"The check runs when checkout saves the shipping address, the billing address and the payment information, so the customer sees the message on the address step, before paying. When the quote becomes an order the postcode is only cleaned: a failure there is logged and never stops the order.","검사는 체크아웃에서 배송지 주소, 청구지 주소, 결제 정보를 저장할 때 실행되므로 고객은 결제 전 주소 단계에서 메시지를 보게 됩니다. 견적이 주문으로 전환될 때는 우편번호가 정리되기만 하며, 이때 발생한 오류는 로그에 기록될 뿐 주문을 막지 않습니다."
+"The country formats are Magento’s own, from Magento_Directory. A country Magento has no format for gets the character and length check only, and the countries in General → Country Options → Zip/Postal Code is Optional for may leave the postcode empty.","국가 형식은 Magento 자체의 Magento_Directory에서 가져옵니다. Magento에 형식이 없는 국가는 문자와 길이 검사만 받으며, General → Country Options → Zip/Postal Code is Optional for에 포함된 국가는 우편번호를 비워 둘 수 있습니다."
+Settings,설정
+Enable postcode normalization: on by default.,우편번호 정규화 사용: 기본값은 사용입니다.
+Validation mode: Strict by default.,검증 모드: 기본값은 엄격입니다.
+"Maximum length: 10 characters by default, spaces and hyphens included.",최대 길이: 기본값은 공백과 하이픈을 포함해 10자입니다.
+Log corrections: off by default; writes each changed postcode to var/log/smcstylus_postcodenormalizer.log.,"수정 내용 기록: 기본값은 사용 안 함이며, 변경된 우편번호를 모두 var/log/smcstylus_postcodenormalizer.log에 기록합니다."
+"Every setting can differ per website or Store View; the store view of the quote decides, including guest REST checkout requests.",모든 설정은 웹사이트 또는 Store View별로 다르게 지정할 수 있습니다. 게스트 REST 체크아웃 요청을 포함해 견적의 Store View 설정이 적용됩니다.
+SMCstylus Postcode Normalizer - About,SMCstylus Postcode Normalizer - 정보
+SMCstylus Postcode Normalizer - Help,SMCstylus Postcode Normalizer - 도움말
+Please enter a postal code.,우편번호를 입력해 주세요.
+"The postal code ""%1"" can contain only Latin letters, digits, spaces and hyphens, %2 characters at most.","우편번호 '%1'에는 라틴 문자(A–Z), 반각 숫자(0-9), 공백, 하이픈만 사용할 수 있으며 최대 %2자까지 입력할 수 있습니다."
+"The postal code ""%1"" is not valid for the selected country, for example: %2.",우편번호 '%1'은(는) 선택한 국가에 유효하지 않습니다. 예: %2.
+"Strict: characters, length and the country format","엄격: 문자, 길이 및 국가 형식"
+Standard: characters and length; the country format is only a warning,"표준: 문자와 길이, 국가 형식은 경고만 표시"
+Clean only: never reject a postcode,정리만: 우편번호를 거부하지 않음
+SMCstylus Postcode Normalizer,SMCstylus Postcode Normalizer
+Enable postcode normalization,우편번호 정규화 사용
+"Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.","체크아웃 시 청구지 및 배송지 우편번호를 정리합니다. <code>*</code> 같은 기호를 제거하고, 전각 숫자 및 기타 비라틴 숫자를 0-9로 변환하며, 영문자를 대문자로 바꾸어 Braintree 같은 결제 게이트웨이가 결제를 거부하지 않도록 합니다."
+Validation mode,검증 모드
+"Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.","고객이 주소를 저장할 때, 결제 단계 전에 검사합니다. 엄격은 Magento가 알고 있는 국가 형식(RO: 6자리, DE: 5자리)도 요구하며, 알려진 형식이 없는 국가는 문자와 길이 검사만 받습니다. 정리만은 고객을 절대 막지 않습니다."
+Maximum length,최대 길이
+"Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.","정리 후 허용되는 문자 수(공백과 하이픈 포함). 기본값은 10으로, 미국 ZIP+4(예: 12345-6789)를 비롯한 모든 국가의 우편번호 형식에 맞습니다."
+Log corrections,수정 내용 기록
+"Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.",변경된 모든 우편번호를 변경 전후 값과 함께 <code>var/log/smcstylus_postcodenormalizer.log</code>에 기록합니다.
+Postcode Normalizer,Postcode Normalizer
+Help,도움말
+About,정보
+Configuration,구성
+"Postcode Normalizer","Postcode Normalizer"

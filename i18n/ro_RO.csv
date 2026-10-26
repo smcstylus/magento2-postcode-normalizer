@@ -1,0 +1,57 @@
+Checkout postcodes,Coduri poștale la checkout
+Cleans what customers type,Curăță ce tastează clienții
+"Removes symbols such as *, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, on billing and shipping addresses, including the final quote-to-order conversion.","Elimină simboluri precum *, transformă cifrele full-width și alte cifre non-latine în 0-9 și trece literele la majuscule, pe adresele de facturare și de livrare, inclusiv la conversia finală din quote în comandă."
+Stops gateway refusals early,Oprește din timp refuzurile procesatorului de plăți
+"A postcode a payment gateway such as Braintree would refuse is rejected when the address is saved, before the customer confirms the payment with the bank.","Un cod poștal pe care un procesator de plăți precum Braintree l-ar refuza e respins la salvarea adresei, înainte ca clientul să confirme plata la bancă."
+Worldwide,În toată lumea
+Uses the postcode formats Magento already knows for each country; countries without a postcode are accepted empty.,Folosește formatele de cod poștal pe care Magento le are deja pentru fiecare țară; țările fără cod poștal sunt acceptate cu câmpul gol.
+Choose the validation mode,Alege modul de validare
+"Strict checks the country format too, Standard only the characters and length, Clean only never stops a customer. Override any setting per website or Store View.","Strict verifică și formatul țării, Standard doar caracterele și lungimea, Doar curățare nu oprește niciodată clientul. Orice setare poate fi suprascrisă pe website sau pe Store View."
+Open settings,Deschide setările
+Watch the corrections,Urmărește corecturile
+Turn on Log corrections for a while to see which postcodes customers type and how they were cleaned.,Pornește o vreme Log corrections ca să vezi ce coduri poștale tastează clienții și cum au fost curățate.
+Why,De ce
+"Payment gateways accept only Latin letters, digits, spaces and hyphens in a postcode. Braintree refuses anything else with ""Postal code can only contain letters, numbers, spaces, and hyphens"", and it does so after the customer has already confirmed the payment in the bank app, so the customer sees an accepted payment and no order. Magento only warns about a postcode that does not match the country format; it never stops it.","Procesatoarele de plăți acceptă în codul poștal doar litere latine, cifre, spații și cratime. Braintree refuză orice altceva cu ""Postal code can only contain letters, numbers, spaces, and hyphens"", și o face după ce clientul a confirmat deja plata în aplicația băncii, așa că clientul vede plata acceptată, dar nicio comandă. Magento doar avertizează când un cod poștal nu se potrivește cu formatul țării; nu îl oprește niciodată."
+What it cleans,Ce curăță
+Typed,Tastat
+Saved,Salvat
+"Letters outside A-Z, such as a Cyrillic А typed instead of a Latin A, are not removed: dropping them would change the postcode silently. The validation rejects them instead, so the customer corrects them.","Literele din afara A-Z, de exemplu un А chirilic tastat în locul unui A latin, nu sunt eliminate: ștergerea lor ar schimba codul poștal fără să se observe. Validarea le respinge, ca să le corecteze clientul."
+Validation modes,Moduri de validare
+Mode,Mod
+Rejects,Respinge
+Strict,Strict
+"Characters a gateway refuses, a postcode over the maximum length, a format that does not match the country, and an empty postcode where the country requires one.","Caracterele pe care un procesator de plăți le refuză, un cod poștal peste lungimea maximă, un format care nu se potrivește cu țara și un cod poștal gol acolo unde țara îl cere."
+Standard,Standard
+"The same, except the country format, which stays Magento’s usual warning.","La fel, cu excepția formatului țării, care rămâne avertismentul obișnuit din Magento."
+Clean only,Doar curățare
+"Nothing: postcodes are cleaned, never refused.","Nimic: codurile poștale sunt curățate, niciodată refuzate."
+"The check runs when checkout saves the shipping address, the billing address and the payment information, so the customer sees the message on the address step, before paying. When the quote becomes an order the postcode is only cleaned: a failure there is logged and never stops the order.","Verificarea rulează când checkout-ul salvează adresa de livrare, adresa de facturare și informațiile de plată, deci clientul vede mesajul la pasul de adresă, înainte să plătească. Când quote-ul devine comandă, codul poștal e doar curățat: o eroare acolo e scrisă în log și nu oprește niciodată comanda."
+"The country formats are Magento’s own, from Magento_Directory. A country Magento has no format for gets the character and length check only, and the countries in General → Country Options → Zip/Postal Code is Optional for may leave the postcode empty.","Formatele de țară sunt chiar cele din Magento, din Magento_Directory. O țară pentru care Magento nu are format primește doar verificarea de caractere și lungime, iar țările din General → Country Options → Zip/Postal Code is Optional for pot lăsa codul poștal gol."
+Settings,Setări
+Enable postcode normalization: on by default.,Enable postcode normalization: pornit implicit.
+Validation mode: Strict by default.,Validation mode: Strict implicit.
+"Maximum length: 10 characters by default, spaces and hyphens included.","Maximum length: implicit 10 caractere, inclusiv spațiile și cratimele."
+Log corrections: off by default; writes each changed postcode to var/log/smcstylus_postcodenormalizer.log.,Log corrections: oprit implicit; scrie fiecare cod poștal modificat în var/log/smcstylus_postcodenormalizer.log.
+"Every setting can differ per website or Store View; the store view of the quote decides, including guest REST checkout requests.","Fiecare setare poate fi diferită pe website sau pe Store View; decide store view-ul quote-ului, inclusiv la cererile REST de checkout pentru vizitatori."
+SMCstylus Postcode Normalizer - About,SMCstylus Postcode Normalizer - Despre
+SMCstylus Postcode Normalizer - Help,SMCstylus Postcode Normalizer - Ajutor
+Please enter a postal code.,Te rugăm să introduci un cod poștal.
+"The postal code ""%1"" can contain only Latin letters, digits, spaces and hyphens, %2 characters at most.","Codul poștal ""%1"" poate conține doar litere latine, cifre, spații și cratime, cel mult %2 caractere."
+"The postal code ""%1"" is not valid for the selected country, for example: %2.","Codul poștal ""%1"" nu este valid pentru țara selectată, exemplu: %2."
+"Strict: characters, length and the country format","Strict: caractere, lungime și formatul țării"
+Standard: characters and length; the country format is only a warning,Standard: caractere și lungime; formatul țării e doar un avertisment
+Clean only: never reject a postcode,Doar curățare: nu respinge niciodată un cod poștal
+SMCstylus Postcode Normalizer,SMCstylus Postcode Normalizer
+Enable postcode normalization,Activează normalizarea codului poștal
+"Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.","Curăță codul poștal de facturare și de livrare la checkout: elimină simboluri precum <code>*</code>, transformă cifrele full-width și alte cifre non-latine în 0-9 și trece literele la majuscule, ca un procesator de plăți precum Braintree să nu refuze plata."
+Validation mode,Mod de validare
+"Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.","Verificat când clientul salvează adresa, înainte de pasul de plată. Strict cere și formatul pe care Magento îl știe pentru țară (RO: 6 cifre, DE: 5 cifre); țările fără format cunoscut primesc doar verificarea de caractere și lungime. Doar curățare nu oprește niciodată clientul."
+Maximum length,Lungime maximă
+"Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.","Caracterele permise după curățare, inclusiv spațiile și cratimele. Implicit 10, cât încape orice format național de cod poștal, de exemplu un ZIP+4 american ca 12345-6789."
+Log corrections,Log corecturi
+"Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.","Scrie fiecare cod poștal modificat, înainte și după, în <code>var/log/smcstylus_postcodenormalizer.log</code>."
+Postcode Normalizer,Postcode Normalizer
+Help,Ajutor
+About,Despre
+Configuration,Configurare
+"Postcode Normalizer","Postcode Normalizer"

@@ -1,0 +1,57 @@
+Checkout postcodes,チェックアウト時の郵便番号
+Cleans what customers type,顧客の入力内容をクリーニング
+"Removes symbols such as *, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, on billing and shipping addresses, including the final quote-to-order conversion.",* などの記号を削除し、全角数字やその他の非ラテン数字を 0-9 に変換し、英字を大文字にします。請求先住所と配送先住所に適用され、見積から注文への最終変換時も対象です。
+Stops gateway refusals early,決済ゲートウェイによる拒否を事前に防止
+"A postcode a payment gateway such as Braintree would refuse is rejected when the address is saved, before the customer confirms the payment with the bank.",Braintree などの決済ゲートウェイが拒否する郵便番号は、顧客が銀行で支払いを承認する前の、住所の保存時点で拒否されます。
+Worldwide,全世界に対応
+Uses the postcode formats Magento already knows for each country; countries without a postcode are accepted empty.,Magento が国ごとに把握している郵便番号の形式を使用します。郵便番号のない国では空欄が許可されます。
+Choose the validation mode,検証モードを選択
+"Strict checks the country format too, Standard only the characters and length, Clean only never stops a customer. Override any setting per website or Store View.",厳格は国の形式もチェックし、標準は文字と長さのみをチェックし、クリーニングのみは顧客を止めることはありません。すべての設定はウェブサイトまたは Store View ごとに上書きできます。
+Open settings,設定を開く
+Watch the corrections,修正内容を確認
+Turn on Log corrections for a while to see which postcodes customers type and how they were cleaned.,しばらくの間「修正をログに記録」を有効にすると、顧客がどのような郵便番号を入力し、それがどのようにクリーニングされたかを確認できます。
+Why,理由
+"Payment gateways accept only Latin letters, digits, spaces and hyphens in a postcode. Braintree refuses anything else with ""Postal code can only contain letters, numbers, spaces, and hyphens"", and it does so after the customer has already confirmed the payment in the bank app, so the customer sees an accepted payment and no order. Magento only warns about a postcode that does not match the country format; it never stops it.","決済ゲートウェイが郵便番号に受け付けるのは、ラテン文字、数字、スペース、ハイフンのみです。Braintree はそれ以外を「Postal code can only contain letters, numbers, spaces, and hyphens」というエラーで拒否します。しかもこれは顧客が銀行アプリで支払いを承認した後に発生するため、顧客には支払いが完了したように見えても注文は作成されません。Magento は国の形式に一致しない郵便番号に警告を表示するだけで、決して止めることはありません。"
+What it cleans,クリーニングの内容
+Typed,入力値
+Saved,保存値
+"Letters outside A-Z, such as a Cyrillic А typed instead of a Latin A, are not removed: dropping them would change the postcode silently. The validation rejects them instead, so the customer corrects them.",A-Z 以外の文字（ラテン文字の A の代わりに入力されたキリル文字の А など）は削除されません。削除すると郵便番号が知らないうちに変わってしまうためです。代わりに検証で拒否され、顧客が修正します。
+Validation modes,検証モード
+Mode,モード
+Rejects,拒否されるもの
+Strict,厳格
+"Characters a gateway refuses, a postcode over the maximum length, a format that does not match the country, and an empty postcode where the country requires one.",ゲートウェイが拒否する文字、最大長を超える郵便番号、国に一致しない形式、および郵便番号が必須の国での空の郵便番号。
+Standard,標準
+"The same, except the country format, which stays Magento’s usual warning.",国の形式を除いて同じです。国の形式は Magento の通常の警告のままです。
+Clean only,クリーニングのみ
+"Nothing: postcodes are cleaned, never refused.",なし：郵便番号はクリーニングされますが、拒否されることはありません。
+"The check runs when checkout saves the shipping address, the billing address and the payment information, so the customer sees the message on the address step, before paying. When the quote becomes an order the postcode is only cleaned: a failure there is logged and never stops the order.",チェックは、チェックアウトで配送先住所、請求先住所、支払い情報が保存されるときに実行されるため、顧客は支払い前の住所入力ステップでメッセージを確認できます。見積が注文に変換される時点では郵便番号はクリーニングされるだけで、そこで発生したエラーはログに記録され、注文が止まることはありません。
+"The country formats are Magento’s own, from Magento_Directory. A country Magento has no format for gets the character and length check only, and the countries in General → Country Options → Zip/Postal Code is Optional for may leave the postcode empty.",国の形式は Magento 自身のもので、Magento_Directory から取得されます。Magento に形式がない国には文字と長さのチェックのみが適用され、General → Country Options → Zip/Postal Code is Optional for に含まれる国では郵便番号を空欄のままにできます。
+Settings,設定
+Enable postcode normalization: on by default.,郵便番号の正規化を有効にする：デフォルトで有効。
+Validation mode: Strict by default.,検証モード：デフォルトは厳格。
+"Maximum length: 10 characters by default, spaces and hyphens included.",最大長：デフォルトは 10 文字（スペースとハイフンを含む）。
+Log corrections: off by default; writes each changed postcode to var/log/smcstylus_postcodenormalizer.log.,修正をログに記録：デフォルトで無効。変更された郵便番号をすべて var/log/smcstylus_postcodenormalizer.log に書き込みます。
+"Every setting can differ per website or Store View; the store view of the quote decides, including guest REST checkout requests.",すべての設定はウェブサイトまたは Store View ごとに変更できます。ゲストの REST チェックアウトリクエストを含め、見積の Store View の設定が適用されます。
+SMCstylus Postcode Normalizer - About,SMCstylus Postcode Normalizer - 概要
+SMCstylus Postcode Normalizer - Help,SMCstylus Postcode Normalizer - ヘルプ
+Please enter a postal code.,郵便番号を入力してください。
+"The postal code ""%1"" can contain only Latin letters, digits, spaces and hyphens, %2 characters at most.",郵便番号「%1」に使用できるのは、ラテン文字（A–Z）、半角数字（0-9）、スペース、ハイフンのみで、%2 文字以内です。
+"The postal code ""%1"" is not valid for the selected country, for example: %2.",郵便番号「%1」は選択された国では無効です。例：%2
+"Strict: characters, length and the country format",厳格：文字、長さ、国の形式
+Standard: characters and length; the country format is only a warning,標準：文字と長さ（国の形式は警告のみ）
+Clean only: never reject a postcode,クリーニングのみ：郵便番号を拒否しない
+SMCstylus Postcode Normalizer,SMCstylus Postcode Normalizer
+Enable postcode normalization,郵便番号の正規化を有効にする
+"Cleans the billing and shipping postcode at checkout: removes symbols such as <code>*</code>, turns full-width and other non-Latin digits into 0-9 and upper-cases letters, so a payment gateway such as Braintree does not refuse the payment.",チェックアウト時に請求先と配送先の郵便番号をクリーニングします。<code>*</code> などの記号を削除し、全角数字やその他の非ラテン数字を 0-9 に変換し、英字を大文字にすることで、Braintree などの決済ゲートウェイによる支払いの拒否を防ぎます。
+Validation mode,検証モード
+"Checked when the customer saves the address, before the payment step. Strict also requires the format Magento knows for the country (RO: 6 digits, DE: 5 digits); countries without a known format only get the character and length check. Clean only never stops the customer.",顧客が住所を保存する時点、つまり支払いステップの前にチェックされます。厳格では、Magento が把握している国の形式（RO: 6 桁、DE: 5 桁）も必須です。既知の形式がない国では文字と長さのチェックのみが行われます。クリーニングのみでは顧客が止められることはありません。
+Maximum length,最大長
+"Characters allowed after cleaning, spaces and hyphens included. Default 10, which fits every national postcode format, for example a US ZIP+4 such as 12345-6789.",クリーニング後に許可される文字数（スペースとハイフンを含む）。デフォルトは 10 で、米国の ZIP+4（12345-6789 など）を含め、すべての国の郵便番号形式に対応します。
+Log corrections,修正をログに記録
+"Writes every changed postcode, before and after, to <code>var/log/smcstylus_postcodenormalizer.log</code>.",変更されたすべての郵便番号を、変更前と変更後の値とともに <code>var/log/smcstylus_postcodenormalizer.log</code> に書き込みます。
+Postcode Normalizer,Postcode Normalizer
+Help,ヘルプ
+About,概要
+Configuration,設定
+"Postcode Normalizer","Postcode Normalizer"
